@@ -36,6 +36,16 @@ Expected output:
 
 ---
 
+## Scott OS UI
+A static, dependency-free web UI lives in `scott_os/`: the workspace (intent, review canvas, signed timeline), the agent cast, and a phone "pocket" approval screen. Serve it with the standard library:
+```bash
+python serve_scott_os.py
+```
+Then open http://127.0.0.1:8000/ (`cast.html` and `pocket.html` for the other screens).
+
+
+---
+
 ## SHA256 Verification (Anti-Alter Proof)
 Original SHA256 of main file:
 ```

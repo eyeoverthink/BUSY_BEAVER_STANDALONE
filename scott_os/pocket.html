@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scott OS pocket: approve from a phone</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="pocket-stage">
+<div class="pocket">
+
+  <div class="spread" style="align-items: center">
+    <a class="brand display" href="index.html">Scott OS</a>
+    <div class="pill row gap-6" style="align-items: center; background: #143524; color: #7FE0A6">
+      <svg width="12" height="12" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2.5 7.5l3 3 6-7"></path></svg>
+      <span>Pocket SSD connected</span>
+    </div>
+  </div>
+
+  <div class="stack gap-4">
+    <div class="eyebrow">Waiting on you</div>
+    <h1 class="display" style="font-size: 24px; line-height: 1.2">One thing needs your say</h1>
+  </div>
+
+  <article class="card stack gap-12" style="padding: 14px" data-review-card data-compact>
+    <div class="spread" style="align-items: flex-start">
+      <div class="stack" style="gap: 2px">
+        <div class="eyebrow eyebrow--amber">External send</div>
+        <h2 style="font-size: 16px; font-weight: 600">Send the outage explainer</h2>
+      </div>
+      <div class="pill" style="flex: none" data-status-pill role="status">Held</div>
+    </div>
+
+    <div class="stack gap-8">
+      <div class="diff diff--before"><span class="small" style="color: #C9A0A4">Before</span><br>Our systems experienced an unexpected disruption which may have impacted some users.</div>
+      <div class="diff diff--after"><span class="small" style="color: #9FCDB3">After</span><br>The gateway returned errors for some requests. A ground-return fault caused it. It is fixed.</div>
+    </div>
+
+    <div class="small muted">Written by Ikenna, checked by June, edited by Kaveri.</div>
+
+    <div class="row gap-8" style="flex-wrap: nowrap">
+      <button type="button" class="btn btn--go" data-decision="approved">Approve</button>
+      <button type="button" class="btn" data-decision="rolled">Roll back</button>
+    </div>
+  </article>
+
+  <div class="stack gap-8">
+    <div class="eyebrow">While you were away</div>
+    <ul class="plain-list gap-8">
+      <li class="card feed-item stack" style="gap: 2px">
+        <div class="spread"><span style="font-weight: 500">Build watcher</span><span class="ok small">passed</span></div>
+        <div class="muted" style="font-size: 13px">Tests ran after the board fix. All clear.</div>
+      </li>
+      <li class="card feed-item stack" style="gap: 2px">
+        <div class="spread"><span style="font-weight: 500">Inbox watcher</span><span class="warn small">1 report</span></div>
+        <div class="muted" style="font-size: 13px">Customer asked about Tuesday. Reply held.</div>
+      </li>
+      <li class="card feed-item stack" style="gap: 2px">
+        <div class="spread"><span style="font-weight: 500">Sleep</span><span class="muted small">last night</span></div>
+        <div class="muted" style="font-size: 13px">Mateo's trust in you rose one step.</div>
+      </li>
+    </ul>
+  </div>
+
+  <form class="push-down stack gap-6" onsubmit="return false">
+    <label for="pocket-intent" class="small muted">Tell them what you want next</label>
+    <div class="row gap-8" style="flex-wrap: nowrap">
+      <input id="pocket-intent" class="field" type="text" placeholder="Say or type an intent">
+      <button type="button" class="icon-btn" aria-label="Speak">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="6.5" y="2" width="5" height="9" rx="2.5"></rect><path d="M3.5 9a5.5 5.5 0 0 0 11 0M9 14.5V16.5"></path></svg>
+      </button>
+    </div>
+  </form>
+</div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
