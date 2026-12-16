@@ -43,7 +43,7 @@
     <section aria-label="Intent" class="col-side border-r stack gap-20">
       <div class="stack gap-8">
         <div class="eyebrow">Intent</div>
-        <h1 class="display" style="font-size: 24px; line-height: 1.2">Explain Tuesday's outage to customers</h1>
+        <h1 class="display" style="font-size: 24px; line-height: 1.2" data-intent-title>Explain Tuesday's outage to customers</h1>
         <p style="color: var(--text-3)">Plain language, no blame, one clear statement of what changed. Nothing leaves this machine until I approve it.</p>
       </div>
 
@@ -74,14 +74,15 @@
         </ul>
       </div>
 
-      <form class="push-down stack gap-6" onsubmit="return false">
+      <form class="push-down stack gap-6" data-intent-form>
         <label for="intent-input" class="small muted">Change the intent</label>
         <div class="row gap-8" style="flex-wrap: nowrap">
-          <input id="intent-input" class="field" type="text" placeholder="Say or type what you want">
-          <button type="button" class="icon-btn" aria-label="Speak">
+          <input id="intent-input" class="field" type="text" placeholder="Say or type what you want" autocomplete="off" enterkeyhint="send" aria-describedby="intent-status">
+          <button type="button" class="icon-btn" aria-label="Speak" aria-pressed="false" data-speak>
             <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="6.5" y="2" width="5" height="9" rx="2.5"></rect><path d="M3.5 9a5.5 5.5 0 0 0 11 0M9 14.5V16.5"></path></svg>
           </button>
         </div>
+        <div id="intent-status" class="small muted" data-intent-status aria-live="polite">Press Enter to set it.</div>
       </form>
     </section>
 

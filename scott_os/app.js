@@ -37,10 +37,13 @@
     editing: { seq: 47, type: 'HELD', hash: 'pending', what: 'You are editing the card', who: 'Nothing has been sent' },
     rolled: { seq: 47, type: 'CHECKPOINT', hash: '0f7b26', what: 'Restored the draft from #41', who: 'You rolled back · nothing sent' }
   };
-  var TONES = { AGENT_TURN: '#A9C8FF', TOOL_CALL: '#E6E8EB', TOOL_RESULT: '#7FE0A6', MODEL_RECEIPT: '#B4BAC3', HELD: '#F2C76B', CHECKPOINT: '#C5CAD2' };
+  var TONES = { AGENT_TURN: '#A9C8FF', TOOL_CALL: '#E6E8EB', TOOL_RESULT: '#7FE0A6', MODEL_RECEIPT: '#B4BAC3', HELD: '#F2C76B', CHECKPOINT: '#C5CAD2', INTENT: '#E3B5E8' };
+
+  var currentDecision = 'held';
+  var intentRecords = []; // newest last; written by the intent box
 
   function renderTimeline(list, decision) {
-    var records = BASE_RECORDS.concat([LAST_RECORD[decision]]).reverse();
+    var records = BASE_RECORDS.concat([LAST_RECORD[decision]], intentRecords).reverse();
     list.textContent = '';
     records.forEach(function (r, i) {
       var li = el('li', { class: 'record' }, [
@@ -51,13 +54,14 @@
         el('div', { class: 'record__what', text: r.what }),
         el('div', { class: 'small muted', text: r.who })
       ]);
-      if (i === 0) li.style.borderColor = STATUS[decision].border;
+      if (i === 0) li.style.borderColor = r.type === 'INTENT' ? '#5A3F5E' : STATUS[decision].border;
       list.appendChild(li);
     });
   }
 
   function setDecision(card, decision) {
     var s = STATUS[decision];
+    currentDecision = decision;
     var pill = card.querySelector('[data-status-pill]');
     pill.textContent = card.hasAttribute('data-compact') ? s.short : s.label;
     pill.style.background = s.bg;
@@ -71,6 +75,140 @@
     setDecision(card, 'held');
     card.querySelectorAll('[data-decision]').forEach(function (btn) {
       btn.addEventListener('click', function () { setDecision(card, btn.getAttribute('data-decision')); });
+    });
+  });
+
+  /* ---------- Intent box: typed or spoken ---------- */
+  var INTENT_KEY = 'scottos.intent';
+
+  // Short, stable content hash for timeline entries (FNV-1a, 24 bits shown).
+  function shortHash(text) {
+    var h = 0x811c9dc5;
+    for (var i = 0; i < text.length; i++) {
+      h ^= text.charCodeAt(i);
+      h = Math.imul(h, 0x01000193) >>> 0;
+    }
+    return ('000000' + (h & 0xffffff).toString(16)).slice(-6);
+  }
+
+  function readStored() {
+    try { return JSON.parse(localStorage.getItem(INTENT_KEY)); } catch (e) { return null; }
+  }
+  function store(intent) {
+    try { localStorage.setItem(INTENT_KEY, JSON.stringify(intent)); } catch (e) { /* private mode: page still works */ }
+  }
+
+  var titleEl = document.querySelector('[data-intent-title]');
+  var timelineEl = document.querySelector('[data-timeline]');
+  var feedEl = document.querySelector('[data-feed]');
+
+  // Show an intent set earlier, on this screen or the other one.
+  var stored = readStored();
+  if (stored && stored.text && titleEl) titleEl.textContent = stored.text;
+
+  function setIntent(text, via) {
+    var intent = { text: text, via: via, at: Date.now() };
+    store(intent);
+
+    if (titleEl) titleEl.textContent = text;
+    if (timelineEl) {
+      var seq = 48 + intentRecords.length;
+      intentRecords.push({ seq: seq, type: 'INTENT', hash: shortHash(seq + ':' + text), what: text, who: 'You · ' + via });
+      renderTimeline(timelineEl, currentDecision);
+      return 'Intent set. Logged as #' + seq + '.';
+    }
+    if (feedEl) {
+      feedEl.insertBefore(el('li', { class: 'card feed-item stack', style: 'gap:2px;border-color:#5A3F5E' }, [
+        el('div', { class: 'spread' }, [
+          el('span', { style: 'font-weight:500', text: 'You' }),
+          el('span', { class: 'small', style: 'color:#E3B5E8', text: 'just now' })
+        ]),
+        el('div', { class: 'muted', style: 'font-size:13px', text: 'New intent: ' + text })
+      ]), feedEl.firstChild);
+      return 'Sent. The workspace shows it next time it opens.';
+    }
+    return 'Intent saved.';
+  }
+
+  var Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+  document.querySelectorAll('[data-intent-form]').forEach(function (form) {
+    var input = form.querySelector('input');
+    var speak = form.querySelector('[data-speak]');
+    var status = form.querySelector('[data-intent-status]');
+    var hint = status ? status.textContent : '';
+    var spoken = false;
+    var recog = null;
+    var listening = false;
+
+    function say(msg) { if (status) status.textContent = msg; }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var text = input.value.trim().replace(/\s+/g, ' ');
+      if (!text) { say('Type or say an intent first.'); input.focus(); return; }
+      if (listening && recog) recog.stop();
+      say(setIntent(text, spoken ? 'spoken' : 'typed'));
+      input.value = '';
+      spoken = false;
+    });
+    input.addEventListener('input', function () {
+      spoken = false;
+      if (status && status.textContent !== hint) say(hint);
+    });
+
+    if (!speak) return;
+
+    if (!Recognition) {
+      speak.addEventListener('click', function () {
+        say('Voice input isn’t supported in this browser. Try Chrome, Edge or Safari, or type instead.');
+        input.focus();
+      });
+      return;
+    }
+
+    function setListening(on) {
+      listening = on;
+      speak.setAttribute('aria-pressed', on ? 'true' : 'false');
+      speak.setAttribute('aria-label', on ? 'Stop listening' : 'Speak');
+    }
+
+    speak.addEventListener('click', function () {
+      if (listening) { recog.stop(); return; }
+
+      recog = new Recognition();
+      recog.lang = document.documentElement.lang || 'en-US';
+      recog.interimResults = true;
+      recog.continuous = false;
+      var before = input.value.trim();
+      var heard = '';
+
+      recog.onstart = function () { setListening(true); say('Listening… click the mic again to stop.'); };
+      recog.onresult = function (ev) {
+        heard = '';
+        for (var i = 0; i < ev.results.length; i++) heard += ev.results[i][0].transcript;
+        input.value = (before ? before + ' ' : '') + heard.trim();
+        spoken = true;
+      };
+      recog.onerror = function (ev) {
+        var msg = {
+          'not-allowed': 'Microphone access was blocked. Allow it in the browser’s site settings, or type instead.',
+          'service-not-allowed': 'Microphone access was blocked. Allow it in the browser’s site settings, or type instead.',
+          'no-speech': 'Didn’t hear anything. Try again.',
+          'audio-capture': 'No microphone found.',
+          'network': 'Voice input needs a network connection in this browser.'
+        }[ev.error];
+        if (msg) say(msg);
+        heard = heard || '';
+      };
+      recog.onend = function () {
+        setListening(false);
+        if (heard.trim()) { say('Got it. Press Enter to ' + (titleEl ? 'set' : 'send') + ' it, or edit it first.'); }
+        else if (status && /^Listening/.test(status.textContent)) { say(hint); }
+        input.focus();
+      };
+
+      try { recog.start(); } catch (e) { setListening(false); say('Couldn’t start the microphone. Try again.'); }
     });
   });
 
