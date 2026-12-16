@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scott OS cast: agents as files</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="columns" style="min-height: 100vh">
+
+  <nav aria-label="Library" class="col-side border-r stack gap-22" style="flex-basis: 260px">
+    <a class="brand display" href="index.html">Scott OS</a>
+    <div class="nav-links">
+      <a href="index.html">Workspace</a>
+      <a href="cast.html" aria-current="page">Cast</a>
+      <a href="pocket.html">Pocket</a>
+    </div>
+
+    <div class="stack gap-8">
+      <div class="eyebrow">Profession cards</div>
+      <ul class="plain-list gap-4">
+        <li style="padding: 8px 10px; border-radius: 8px; background: var(--card-raised)">Writer</li>
+        <li style="padding: 8px 10px">Editor</li>
+        <li style="padding: 8px 10px">Critic</li>
+        <li style="padding: 8px 10px">Researcher</li>
+        <li style="padding: 8px 10px">Red-teamer</li>
+        <li style="padding: 8px 10px">Architect</li>
+      </ul>
+      <div class="small muted">A new profession is a new file. No code changes.</div>
+    </div>
+
+    <div class="stack gap-8">
+      <div class="eyebrow">Brains on this SSD</div>
+      <ul class="plain-list gap-8">
+        <li class="tile stack gap-4" style="padding: 10px">
+          <div class="spread"><span style="font-weight: 500">Watcher</span><span class="ok small">always on</span></div>
+          <div class="small muted">1 to 2B. Triggers, sorting, routing.</div>
+        </li>
+        <li class="tile stack gap-4" style="padding: 10px">
+          <div class="spread"><span style="font-weight: 500">Daily driver</span><span class="ok small">in memory</span></div>
+          <div class="small muted">7 to 12B. Chat, writing, code help.</div>
+        </li>
+        <li class="tile stack gap-4" style="padding: 10px">
+          <div class="spread"><span style="font-weight: 500">Planner</span><span class="muted small">on SSD</span></div>
+          <div class="small muted">20 to 32B. Loaded for plans and checks, then unloaded.</div>
+        </li>
+      </ul>
+      <div class="small muted">The router picks the smallest brain that can do the job.</div>
+    </div>
+  </nav>
+
+  <main class="col-main stack gap-22" style="padding: 28px">
+    <div class="stack gap-8" style="max-width: 720px">
+      <div class="eyebrow">Cast</div>
+      <h1 class="display" style="font-size: 34px; line-height: 1.15">You adopt an agent. You do not download a model.</h1>
+      <p style="color: var(--text-3); font-size: 15px">Each one is a folder: a life, a voice, memories of working with you, and whichever profession card they are wearing today. Swap the card and the work changes. The person does not.</p>
+    </div>
+
+    <div class="cast-grid" data-cast></div>
+  </main>
+
+  <aside aria-label="What is in an agent folder" class="col-aside border-l stack gap-16" style="flex-basis: 360px">
+    <div class="eyebrow">Inside one folder</div>
+    <div class="tree">cast/june-mott/
+  persona.json      <span>who she is</span>
+  diary.md          <span>her own voice</span>
+  owner/            <span>what happened with you</span>
+    0001-meets-the-owner.json
+  episodes.jsonl    <span>hash-chained log</span>
+  castspec.json     <span>face, voice, rig</span>
+professions/
+  red-teamer.json   <span>the card she wears</span>
+skills/
+  eval-harness/     <span>prompt, tools, tests</span></div>
+
+    <div class="stack gap-10">
+      <div class="bullet" style="gap: 10px"><span class="ok" aria-hidden="true">—</span><span><strong>Install</strong> by copying a folder in.</span></div>
+      <div class="bullet" style="gap: 10px"><span class="ok" aria-hidden="true">—</span><span><strong>Remove</strong> by deleting it.</span></div>
+      <div class="bullet" style="gap: 10px"><span class="ok" aria-hidden="true">—</span><span><strong>Hand off</strong> work by handing over a project folder.</span></div>
+      <div class="bullet" style="gap: 10px"><span class="warn" aria-hidden="true">—</span><span><strong>Memories change them slowly.</strong> Trust moves one small step per night of sleep.</span></div>
+    </div>
+
+    <div class="push-down card stack gap-6" style="padding: 14px; border-radius: 10px">
+      <div style="font-weight: 600">Unplug the SSD and they go with it.</div>
+      <div class="muted" style="font-size: 13px">Models, memories, skills and projects all live on the drive. Nothing stays on the host machine.</div>
+    </div>
+  </aside>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
