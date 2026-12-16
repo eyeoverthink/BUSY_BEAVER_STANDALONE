@@ -169,6 +169,10 @@ h1, h2, p, ul, ol { margin: 0; }
   background: var(--card);
   color: var(--text);
 }
+.icon-btn[aria-pressed="true"] { border-color: var(--amber); color: var(--amber); background: #2A2416; }
+.icon-btn[aria-pressed="true"] svg { animation: listen 1.2s ease-in-out infinite; }
+@keyframes listen { 50% { opacity: 0.4; } }
+@media (prefers-reduced-motion: reduce) { .icon-btn[aria-pressed="true"] svg { animation: none; } }
 .field {
   flex: 1;
   min-width: 0;

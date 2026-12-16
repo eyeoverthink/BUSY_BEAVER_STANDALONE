@@ -48,7 +48,7 @@
 
   <div class="stack gap-8">
     <div class="eyebrow">While you were away</div>
-    <ul class="plain-list gap-8">
+    <ul class="plain-list gap-8" data-feed>
       <li class="card feed-item stack" style="gap: 2px">
         <div class="spread"><span style="font-weight: 500">Build watcher</span><span class="ok small">passed</span></div>
         <div class="muted" style="font-size: 13px">Tests ran after the board fix. All clear.</div>
@@ -64,14 +64,15 @@
     </ul>
   </div>
 
-  <form class="push-down stack gap-6" onsubmit="return false">
+  <form class="push-down stack gap-6" data-intent-form>
     <label for="pocket-intent" class="small muted">Tell them what you want next</label>
     <div class="row gap-8" style="flex-wrap: nowrap">
-      <input id="pocket-intent" class="field" type="text" placeholder="Say or type an intent">
-      <button type="button" class="icon-btn" aria-label="Speak">
+      <input id="pocket-intent" class="field" type="text" placeholder="Say or type an intent" autocomplete="off" enterkeyhint="send" aria-describedby="pocket-status">
+      <button type="button" class="icon-btn" aria-label="Speak" aria-pressed="false" data-speak>
         <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="6.5" y="2" width="5" height="9" rx="2.5"></rect><path d="M3.5 9a5.5 5.5 0 0 0 11 0M9 14.5V16.5"></path></svg>
       </button>
     </div>
+    <div id="pocket-status" class="small muted" data-intent-status aria-live="polite">Press Enter to send it.</div>
   </form>
 </div>
 </div>
